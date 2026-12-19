@@ -4,6 +4,7 @@ import { ArrowDownRight, Github, Radio } from "lucide-react";
 import { motion } from "motion/react";
 import { jarvisStatus, links, profile } from "@/lib/content";
 import { ArcReactor } from "../hud/ArcReactor";
+import { HeroVideo } from "../hud/HeroVideo";
 
 const fade = (delay: number) => ({
   initial: { opacity: 0, y: 18 },
@@ -15,6 +16,7 @@ export function Hero() {
   return (
     <section id="hero" aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28">
       {/* Atmosfera do laboratório */}
+      <HeroVideo />
       <div className="bg-hud-grid mask-fade pointer-events-none absolute inset-0" />
       <div className="pointer-events-none absolute -right-40 top-1/2 h-[46rem] w-[46rem] -translate-y-1/2 rounded-full bg-arc/10 blur-3xl" />
 
