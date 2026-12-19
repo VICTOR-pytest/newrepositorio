@@ -165,13 +165,13 @@ export type MissionEntry = {
 };
 
 /**
- * PENDENTE: informe ano de início do curso e experiências de trabalho para completar o log.
+ * PENDENTE: experiências de trabalho, se houver. Início na UFFS informado pelo Victor: 2026.
  * Datas dos projetos = primeiro commit público.
  */
 export const missionLog: MissionEntry[] = [
   {
     code: "LOG-01",
-    period: "Em andamento",
+    period: "2026 – atual",
     title: "Bacharelado em Ciência da Computação",
     org: "Universidade Federal da Fronteira Sul (UFFS)",
     description: "Formação em fundamentos de computação, algoritmos e engenharia de software.",
