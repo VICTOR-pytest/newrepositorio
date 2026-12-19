@@ -13,8 +13,8 @@ export const profile = {
 export const links = {
   github: "https://github.com/VICTOR-pytest",
   linkedin: "https://www.linkedin.com/in/htvictor-ramos-backend",
-  /** PENDENTE: preencha com seu e-mail para ativar o canal de e-mail no Contato. */
-  email: "",
+  /** Canal de e-mail exibido no Contato. */
+  email: "victorramosbk69@gmail.com",
   /** PENDENTE: coloque o PDF em public/ e informe o caminho (ex.: "/curriculo-victor-ramos.pdf"). */
   resume: "",
 };
