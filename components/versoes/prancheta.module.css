@@ -41,3 +41,8 @@
 }
 @keyframes avanca { from { transform: translateX(-4px); opacity: 1; } 70%, to { transform: translateX(32px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .seta i { display: none; } }
+.painel { --c-fundo: #fff; --c-texto: #0d1c55; --c-linha: #1238c8; --c-borda: 2px solid #1238c8; --c-ativo: #b3200f; --c-erro: #b3200f; --c-erro-texto: #fff; --c-ok: #1238c8; --c-ok-texto: #fff; }
+/* Linha de cota da trajetória */
+.cota { position: relative; border-top: 2px solid #1238c8; }
+.cota::before { content: ""; position: absolute; left: 0; top: -9px; height: 16px; border-left: 2px solid #1238c8; }
+.cota::after { content: ""; position: absolute; left: -7px; top: -2px; width: 16px; border-top: 2px solid #b3200f; transform: rotate(-45deg); }

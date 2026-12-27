@@ -15,3 +15,8 @@
 .placa { --c: 26px; clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c))); }
 @media (min-width: 768px) { .placa { --c: 44px; } }
 .corte { clip-path: polygon(0 0, 100% 0, 100% 66%, calc(100% - 16px) 100%, 0 100%); }
+.pulsa { animation: pulsa 4s ease-in-out infinite; }
+@keyframes pulsa { 50% { opacity: 0.72; } }
+/* Placas grandes no fundo do topo, para a armadura não flutuar em vermelho liso. */
+.fundo { background: linear-gradient(118deg, #b8161f 0 34%, transparent 34.1%), linear-gradient(242deg, #8d0d15 0 38%, transparent 38.1%), #a8121b; }
+.painel { --c-fundo: #1c0205; --c-texto: #ffe9c2; --c-linha: #6d0a10; --c-ativo: #f5b82e; --c-erro: #ee3a3c; --c-erro-texto: #1c0205; --c-ok: #7fe3f7; --c-ok-texto: #06222c; }

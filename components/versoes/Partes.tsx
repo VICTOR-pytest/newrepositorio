@@ -10,10 +10,10 @@ export function Topo({ className = "", children }: { className?: string; childre
         Pular para o conteúdo
       </a>
       <nav aria-label="Principal" className="mx-auto flex min-h-[60px] max-w-[1160px] items-center justify-between gap-4 px-5 md:min-h-[72px] md:px-10">
-        <a href="#topo" className="inline-flex min-h-11 items-center whitespace-nowrap font-display text-[21px] font-extrabold md:text-2xl">
+        <a href="#topo" className="inline-flex min-h-11 items-center whitespace-nowrap font-display text-[21px] font-extrabold max-[359px]:text-lg md:text-2xl">
           Victor Ramos
         </a>
-        <div className="flex gap-4 text-[15px] md:gap-7 md:text-base">
+        <div className="flex gap-4 text-[15px] max-[359px]:gap-2.5 max-[359px]:text-[13px] md:gap-7 md:text-base">
           {[
             ["#projetos", "Projetos", ""],
             ["#stack", "Stack", ""],
@@ -53,24 +53,36 @@ export function Contatos({ forte, leve }: { forte: string; leve: string }) {
 
 const elo = "inline-flex min-h-11 items-center font-bold underline underline-offset-[5px] hover:decoration-[3px]";
 
-/** Links do projeto e os detalhes técnicos, que abrem sem JavaScript. */
-export function Acoes({ p }: { p: Projeto }) {
+export function Elos({ p }: { p: Projeto }) {
   return (
-    <div>
-      <div className="flex flex-wrap gap-x-6">
-        <a className={elo} href={p.repo} {...fora} aria-label={`Ver código do ${p.nome}`}>Ver código</a>
-        {p.demo && (
-          <a className={elo} href={p.demo} {...fora} aria-label={`Abrir demo do ${p.nome}`}>Abrir demo</a>
-        )}
+    <div className="flex flex-wrap gap-x-6">
+      <a className={elo} href={p.repo} {...fora} aria-label={`Ver código do ${p.nome}`}>Ver código</a>
+      {p.demo && (
+        <a className={elo} href={p.demo} {...fora} aria-label={`Abrir demo do ${p.nome}`}>Abrir demo</a>
+      )}
+    </div>
+  );
+}
+
+/** Problema, decisões e prova de um projeto principal. O marcador e as cores mudam por versão. */
+export function Caso({ p, marca, realce = "" }: { p: Projeto; marca: ReactNode; realce?: string }) {
+  return (
+    <>
+      <div>
+        <h4 className={`text-xl font-bold ${realce}`}>O problema</h4>
+        <p className="mt-1">{p.problema}</p>
       </div>
-      <details>
-        <summary className="min-h-11 py-2 font-bold">Detalhes técnicos</summary>
-        <ul className="list-disc space-y-1 pb-2 pl-5 text-base">
-          {p.destaques.map((d) => (
-            <li key={d}>{d}</li>
+      <div>
+        <h4 className={`text-xl font-bold ${realce}`}>Como resolvi</h4>
+        <ul className="mt-2 space-y-2.5">
+          {p.decisoes.map((d) => (
+            <li key={d} className="flex gap-3">
+              <span className="mt-[7px] flex-none" aria-hidden="true">{marca}</span>
+              <span>{d}</span>
+            </li>
           ))}
         </ul>
-      </details>
-    </div>
+      </div>
+    </>
   );
 }

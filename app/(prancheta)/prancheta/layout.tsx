@@ -8,7 +8,7 @@ const sans = Barlow({ subsets: ["latin"], weight: ["400", "700"], variable: "--f
 
 export const metadata: Metadata = {
   title: "Victor Ramos, desenvolvedor backend",
-  description: `${perfil.intro} ${perfil.objetivo}`,
+  description: perfil.intro,
 };
 export const viewport: Viewport = { themeColor: "#FFFFFF" };
 

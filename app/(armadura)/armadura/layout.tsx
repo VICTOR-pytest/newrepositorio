@@ -8,7 +8,7 @@ const sans = Saira({ subsets: ["latin"], weight: ["400", "700"], variable: "--fo
 
 export const metadata: Metadata = {
   title: "Victor Ramos, desenvolvedor backend",
-  description: `${perfil.intro} ${perfil.objetivo}`,
+  description: perfil.intro,
 };
 export const viewport: Viewport = { themeColor: "#A8121B" };
 

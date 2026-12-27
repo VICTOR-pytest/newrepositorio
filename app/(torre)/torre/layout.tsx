@@ -7,7 +7,7 @@ const fonte = Urbanist({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: "Victor Ramos, desenvolvedor backend",
-  description: `${perfil.intro} ${perfil.objetivo}`,
+  description: perfil.intro,
 };
 export const viewport: Viewport = { themeColor: "#0F3557" };
 

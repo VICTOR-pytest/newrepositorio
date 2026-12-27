@@ -127,7 +127,7 @@ export const projects: Project[] = [
       "Sistema de gerenciamento de usuários com API REST e interface web renderizada no servidor, usando Node.js, Express, MongoDB e EJS.",
     highlights: [
       "API REST em /api/users e telas EJS para listar, criar e editar",
-      "Hash de senhas com bcrypt e detecção de e-mail duplicado",
+      "Hash bcrypt no cadastro pela interface web e detecção de e-mail duplicado",
       "Middleware centralizado de tratamento de erros",
       "Seeders e script de limpeza para o ambiente de desenvolvimento",
     ],

@@ -1,4 +1,4 @@
-import type { ProjetoId } from "@/lib/versoes";
+import { projetos, uso, type ProjetoId } from "@/lib/versoes";
 import s from "./prancheta.module.css";
 
 /** Cada anel do reator é uma camada do backend. x/y = posição do balão no desenho de 640. */
@@ -6,7 +6,7 @@ const PECAS = [
   { l: "a", nome: "Núcleo", itens: "Python e Node.js", nota: "Python no Apollo AI e no Inspection AI, Node.js nas duas APIs REST.", de: [334, 306], x: 420, y: 236 },
   { l: "b", nome: "API", itens: "FastAPI e Express", nota: "FastAPI nos dois sistemas com IA, Express nas APIs de tarefas e de usuários.", de: [406, 382], x: 500, y: 476 },
   { l: "c", nome: "Dados", itens: "PostgreSQL e MongoDB", nota: "PostgreSQL nos dois sistemas com IA, MongoDB nas APIs em Node.js.", de: [190, 262], x: 92, y: 214 },
-  { l: "d", nome: "Proteção", itens: "JWT, bcrypt e limite de requisições", nota: "JWT no Apollo AI e no Inspection AI, limite de requisições no Apollo AI, bcrypt na API Users.", de: [228, 502], x: 128, y: 566 },
+  { l: "d", nome: "Proteção", itens: "JWT, bcrypt e limite de requisições", nota: "JWT no Apollo AI e no Inspection AI, limite de requisições no Apollo AI, bcrypt no cadastro web da API Users.", de: [228, 502], x: 128, y: 566 },
   { l: "e", nome: "Entrega", itens: "Docker, Git e Linux", nota: "Docker no Apollo AI e no Inspection AI, todo o código no GitHub.", de: [522, 121], x: 588, y: 52 },
 ];
 
@@ -112,9 +112,9 @@ const FLUXOS: Record<ProjetoId, [Caixa[], Caixa, Caixa[]]> = {
 
 function Bloco({ c, central = false }: { c: Caixa; central?: boolean }) {
   return (
-    <div className={`flex flex-1 flex-col justify-center gap-1 border-2 border-[#1238c8] p-4 ${central ? "bg-[#1238c8] text-white" : "bg-white"}`}>
-      <strong className="text-[19px] leading-tight">{c[0]}</strong>
-      <span className="text-[15px] leading-snug">{c[1]}</span>
+    <div className={`flex min-w-0 flex-1 flex-col justify-center gap-1 border-2 border-[#1238c8] p-2.5 md:p-4 ${central ? "bg-[#1238c8] text-white" : "bg-white"}`}>
+      <strong className="text-[17px] leading-tight md:text-[19px]">{c[0]}</strong>
+      <span className="text-[14.5px] leading-snug md:text-[15px]">{c[1]}</span>
     </div>
   );
 }
@@ -123,8 +123,9 @@ const Seta = () => (
     <i />
   </div>
 );
-const Coluna = ({ itens }: { itens: Caixa[] }) => (
-  <div className="flex min-w-0 flex-1 flex-col gap-2">
+/** No celular as caixas do mesmo passo ficam lado a lado; no computador, empilhadas. */
+const Passo = ({ itens }: { itens: Caixa[] }) => (
+  <div className="flex min-w-0 flex-1 gap-2 md:flex-col">
     {itens.map((c) => (
       <Bloco key={c[0]} c={c} />
     ))}
@@ -134,12 +135,49 @@ const Coluna = ({ itens }: { itens: Caixa[] }) => (
 export function Fluxo({ id }: { id: ProjetoId }) {
   const [entrada, centro, saida] = FLUXOS[id];
   return (
-    <div className="flex flex-col md:flex-row">
-      <Coluna itens={entrada} />
+    <div className="flex flex-col md:flex-row" role="group" aria-label="Fluxo dos dados">
+      <Passo itens={entrada} />
       <Seta />
       <Bloco c={centro} central />
       <Seta />
-      <Coluna itens={saida} />
+      <Passo itens={saida} />
     </div>
+  );
+}
+
+/** Tabela de uso: prova de onde cada tecnologia foi aplicada. */
+export function Matriz() {
+  return (
+    <table className="w-full border-collapse text-left">
+      <thead>
+        <tr className="align-bottom">
+          <th scope="col" className="pb-3 pr-2 font-bold max-[359px]:text-sm">Tecnologia</th>
+          {projetos.map((p) => (
+            <th key={p.id} scope="col" className="w-[17%] px-1 pb-3 text-center text-[15px] font-bold leading-tight max-[359px]:px-0.5 max-[359px]:text-[11px] md:text-lg">
+              {p.nome}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {uso.map((u) => (
+          <tr key={u.tec} className="border-t border-[#7f98ee]">
+            <th scope="row" className="h-12 pr-2 text-[17px] font-normal leading-tight max-[359px]:text-sm md:text-lg">{u.tec}</th>
+            {projetos.map((p) => (
+              <td key={p.id} className="border-l border-[#7f98ee] text-center">
+                {u.em.includes(p.id) ? (
+                  <svg viewBox="0 0 24 24" className="mx-auto h-6 w-6" role="img" aria-label="Usa">
+                    <circle cx="12" cy="12" r="10" fill="none" stroke="#fff" strokeWidth="2" />
+                    <circle cx="12" cy="12" r="5.5" fill="#fff" />
+                  </svg>
+                ) : (
+                  <span className="sr-only">Não usa</span>
+                )}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
