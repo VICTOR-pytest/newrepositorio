@@ -1,0 +1,43 @@
+/* Selecionar uma peça acende a camada no desenho. Só CSS: rádios nativos + :has(). */
+.camada { fill: none; stroke: transparent; transition: stroke 0.2s; }
+.bobina { fill: #dfe6ff; transition: fill 0.2s; }
+.nucleo { fill: #1238c8; transition: fill 0.2s; }
+.heroi:has([value="a"]:checked) .nucleo,
+.heroi:has([value="c"]:checked) .bobina { fill: #f0705f; }
+.heroi:has([value="b"]:checked) .camadaB,
+.heroi:has([value="d"]:checked) .camadaD,
+.heroi:has([value="e"]:checked) .camadaE { stroke: #f0705f; }
+/* Fixo e invisível: receber foco não faz a página pular para longe do desenho. */
+.radio { position: fixed; top: 50%; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.balao { transition: background-color 0.2s, color 0.2s; }
+.heroi:has([value="a"]:checked) .balao[data-l="a"],
+.heroi:has([value="b"]:checked) .balao[data-l="b"],
+.heroi:has([value="c"]:checked) .balao[data-l="c"],
+.heroi:has([value="d"]:checked) .balao[data-l="d"],
+.heroi:has([value="e"]:checked) .balao[data-l="e"] { background: #b3200f; color: #fff; }
+.peca:has(:checked) { background: #dfe6ff; }
+.peca:has(:focus-visible) { outline: 3px solid #1238c8; }
+.nota { visibility: hidden; grid-area: 1 / 1; }
+.heroi:has([value="a"]:checked) .nota[data-l="a"],
+.heroi:has([value="b"]:checked) .nota[data-l="b"],
+.heroi:has([value="c"]:checked) .nota[data-l="c"],
+.heroi:has([value="d"]:checked) .nota[data-l="d"],
+.heroi:has([value="e"]:checked) .nota[data-l="e"] { visibility: visible; }
+
+/* O desenho se traça ao abrir. */
+.traco > * { stroke-dasharray: 1; animation: traca 1.4s ease-out backwards; }
+@keyframes traca { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.papel { background: linear-gradient(#e9eeff 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, #e9eeff 1px, transparent 1px) 0 0 / 24px 24px, #fff; }
+
+/* Fluxo de dados: horizontal no computador, vertical no celular. */
+.seta { position: relative; flex: 0 0 30px; width: 3px; align-self: center; background: #d3301f; }
+.seta::after { content: ""; position: absolute; bottom: 0; left: -5px; border: 6.5px solid transparent; border-top: 11px solid #d3301f; border-bottom: 0; }
+.seta i { position: absolute; left: -3px; top: 0; width: 9px; height: 9px; border-radius: 50%; background: #1238c8; animation: desce 1.8s linear infinite; }
+@keyframes desce { from { transform: translateY(-4px); opacity: 1; } 70%, to { transform: translateY(18px); opacity: 0; } }
+@media (min-width: 768px) {
+  .seta { flex: 0 0 44px; width: auto; height: 3px; }
+  .seta::after { left: auto; right: 0; bottom: -5px; border: 6.5px solid transparent; border-left: 11px solid #d3301f; border-right: 0; }
+  .seta i { left: 0; top: -3px; animation-name: avanca; }
+}
+@keyframes avanca { from { transform: translateX(-4px); opacity: 1; } 70%, to { transform: translateX(32px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .seta i { display: none; } }

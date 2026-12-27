@@ -14,6 +14,14 @@ npx tsc --noEmit
 npm run build
 ```
 
+## Versões visuais
+A rota `/` é a versão atual. As três novas ficam em rotas próprias, para comparar lado a lado:
+- `/armadura`: vermelho e dourado, peitoral ilustrado.
+- `/prancheta`: desenho técnico, com o fluxo de dados de cada projeto.
+- `/torre`: cidade ao entardecer, um andar por projeto.
+
+Os textos delas estão em `lib/versoes.ts`; links e destaques vêm de `lib/content.ts`.
+
 ## Editar conteúdo
 Todo o texto e os links estão em `lib/content.ts`.
 - `links.email`: preencha para ativar o canal de e-mail no Contato.

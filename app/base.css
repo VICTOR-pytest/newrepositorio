@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base das versões Armadura, Prancheta e Torre. Todo o movimento é CSS, sem JavaScript no cliente. */
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+summary { cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* Entrada das seções ao rolar, só onde o navegador faz isso sem JavaScript. */
+@supports (animation-timeline: view()) {
+  .surge { animation: surge linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+}
+@keyframes surge { from { opacity: 0.25; transform: translateY(36px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

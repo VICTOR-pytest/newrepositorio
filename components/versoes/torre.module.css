@@ -1,0 +1,18 @@
+.ceu { background: linear-gradient(#0f3557 0%, #215f83 46%, #e58a6c 72%, #ffcf94 92%); }
+/* A cena é uma só: no celular ela desliza até a torre ficar no centro. */
+.cena { position: absolute; bottom: 0; left: 50%; height: 560px; width: 1151px; max-width: none; margin-left: -727px; }
+@media (min-width: 768px) { .cena { left: 0; margin: 0; width: 100%; height: 100%; } }
+
+/* As luzes acendem aos poucos e o reator por último. */
+.luz { animation: acende 0.25s backwards; }
+.reator { animation: acende 0.8s 1.9s backwards; }
+@keyframes acende { from { opacity: 0; } }
+
+/* Elevador na borda da tela, ligado à rolagem da página. */
+.poco { display: none; }
+@supports (animation-timeline: scroll()) {
+  .poco { display: block; position: fixed; right: 0; top: 84px; bottom: 16px; width: 6px; background: #ffffff2e; z-index: 30; pointer-events: none; }
+  .cabine { position: absolute; right: 0; top: 0; width: 12px; height: 44px; background: #ffd98f; border: 2px solid #0a1826; border-radius: 4px 0 0 4px; animation: elevador linear both; animation-timeline: scroll(root); }
+}
+@keyframes elevador { from { top: 0; } to { top: calc(100% - 44px); } }
+@media (prefers-reduced-motion: reduce) { .poco { display: none; } }
