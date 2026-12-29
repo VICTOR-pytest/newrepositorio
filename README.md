@@ -1,11 +1,26 @@
-# Victor Ramos Portfolio Final
+# Stark Industries — Developer Division · Victor Ramos
 
-Copie:
-- app/page.tsx
-- app/globals.css
-- lib/projects.ts
+Portfólio de Victor Ramos com interface inspirada em HUDs futuristas. Todos os gráficos (reator, painéis, esquemas) são SVG/CSS originais.
 
-Coloque seu currículo em public/curriculo-victor-ramos.pdf.
+## Stack
+Next.js 14 (App Router) · TypeScript · Tailwind CSS 3 · Motion · Lucide
 
-Links reais já configurados para GitHub, LinkedIn, Apollo AI, Inspection AI e API Users.
-O tema espacial é feito com HTML/CSS, sem imagem estática de fundo.
+## Rodar
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+## Editar conteúdo
+Todo o texto e os links estão em `lib/content.ts`.
+- `links.email`: preencha para ativar o canal de e-mail no Contato.
+- `links.resume`: coloque o PDF em `public/` e informe o caminho para ativar o currículo.
+- `missionLog`: adicione ano de início do curso e experiências.
+
+## Acessibilidade e desempenho
+- Intro pulável (botão, Esc ou Enter), exibida uma vez por sessão e omitida com `prefers-reduced-motion`.
+- Animações só com `transform`/`opacity`; `MotionConfig reducedMotion="user"`.
+- Cursor HUD opcional (botão na barra), só em dispositivos com mouse.
