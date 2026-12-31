@@ -1,5 +1,5 @@
 /**
- * Textos das três versões visuais (Armadura, Prancheta e Torre).
+ * Textos das versões visuais (Montagem, Armadura, Prancheta e Torre).
  * Links vêm de lib/content.ts. Todo fato técnico foi conferido no código dos repositórios em 2026-12-27.
  */
 import { links as base, projects } from "./content";

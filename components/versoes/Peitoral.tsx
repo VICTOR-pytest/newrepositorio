@@ -1,25 +1,25 @@
 import s from "./armadura.module.css";
 
-/** Metade da armadura. A outra metade é a mesma peça espelhada, com sombra. */
-function Metade() {
+/** Metade da armadura. A outra metade é a mesma peça espelhada. data-p liga cada placa a uma camada na versão Montagem. */
+export function Metade() {
   return (
     <>
-      <g className={s.gola}>
+      <g className={s.gola} data-p="d">
         <path d="M400 96 L330 118 L318 196 L400 236Z" fill="#4a0a0d" />
         <path d="M400 120 L346 138 L338 188 L400 218Z" fill="#6d0f14" />
       </g>
-      <g className={s.ombro}>
+      <g className={s.ombro} data-p="b">
         <path d="M322 150 C250 160 180 178 132 226 L170 306 L318 262 L400 262 L400 236 L318 196Z" fill="#d9a02b" />
         <path d="M322 150 C250 160 180 178 132 226 L142 246 C196 196 262 180 320 172Z" fill="#ffdc7a" />
       </g>
-      <g className={s.peito}>
+      <g className={s.peito} data-p="d">
         <path d="M400 262 L318 262 L172 308 C150 380 170 470 226 540 L330 566 L400 520Z" fill="#c4161f" />
         <path d="M318 262 L172 308 C168 322 166 336 165 350 L322 296 L400 290 L400 262Z" fill="#ee3a3c" />
         <path d="M226 540 L330 566 L400 520 L400 470 L330 500 L196 494 C204 512 214 526 226 540Z" fill="#8d0d15" />
         <path d="M236 356 L306 338 L292 420 L222 436Z" fill="#a51019" />
         <path d="M236 356 L306 338 L304 350 L234 368Z" fill="#5d070c" />
       </g>
-      <g className={s.braco}>
+      <g className={s.braco} data-p="e">
         <path d="M120 196 C40 206 -14 268 -20 356 L-8 430 L96 420 L160 316 L128 222Z" fill="#c4161f" />
         <path d="M120 196 C40 206 -14 268 -20 356 L-17 376 C0 300 50 244 134 238Z" fill="#f0484a" />
         <path d="M-8 430 L96 420 L160 316 L150 296 L84 386 L-14 396Z" fill="#8d0d15" />
@@ -28,11 +28,11 @@ function Metade() {
         <path d="M70 440 L98 436 L110 560 L84 568Z" fill="#a8741a" />
         <path d="M4 606 L112 574 L120 760 L10 760Z" fill="#6d0a10" />
       </g>
-      <g className={s.cinto}>
+      <g className={s.cinto} data-p="c">
         <path d="M230 560 L330 586 L400 542 L400 620 L322 650 L246 626Z" fill="#d9a02b" />
         <path d="M230 560 L330 586 L400 542 L400 558 L330 602 L234 574Z" fill="#ffdc7a" />
       </g>
-      <g className={s.abdomen}>
+      <g className={s.abdomen} data-p="c">
         <path d="M250 644 L322 668 L400 638 L400 760 L262 760Z" fill="#c4161f" />
         <path d="M250 644 L322 668 L400 638 L400 654 L324 686 L252 662Z" fill="#ee3a3c" />
       </g>

@@ -89,9 +89,9 @@ export function ListaDePecas() {
   );
 }
 
-type Caixa = [titulo: string, detalhe: string];
+export type Caixa = [titulo: string, detalhe: string];
 /** Entrada, processamento e saída de cada sistema. */
-const FLUXOS: Record<ProjetoId, [Caixa[], Caixa, Caixa[]]> = {
+export const FLUXOS: Record<ProjetoId, [Caixa[], Caixa, Caixa[]]> = {
   apollo: [
     [["Next.js", "Interface do chat, recebe a resposta por SSE"]],
     ["FastAPI", "JWT, limite de requisições e RAG"],
@@ -146,7 +146,7 @@ export function Fluxo({ id }: { id: ProjetoId }) {
 }
 
 /** Tabela de uso: prova de onde cada tecnologia foi aplicada. */
-export function Matriz() {
+export function Matriz({ linha = "border-[#7f98ee]" }: { linha?: string }) {
   return (
     <table className="w-full border-collapse text-left">
       <thead>
@@ -161,14 +161,14 @@ export function Matriz() {
       </thead>
       <tbody>
         {uso.map((u) => (
-          <tr key={u.tec} className="border-t border-[#7f98ee]">
+          <tr key={u.tec} className={`border-t ${linha}`}>
             <th scope="row" className="h-12 pr-2 text-[17px] font-normal leading-tight max-[359px]:text-sm md:text-lg">{u.tec}</th>
             {projetos.map((p) => (
-              <td key={p.id} className="border-l border-[#7f98ee] text-center">
+              <td key={p.id} className={`border-l ${linha} text-center`}>
                 {u.em.includes(p.id) ? (
                   <svg viewBox="0 0 24 24" className="mx-auto h-6 w-6" role="img" aria-label="Usa">
-                    <circle cx="12" cy="12" r="10" fill="none" stroke="#fff" strokeWidth="2" />
-                    <circle cx="12" cy="12" r="5.5" fill="#fff" />
+                    <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2" />
+                    <circle cx="12" cy="12" r="5.5" fill="currentColor" />
                   </svg>
                 ) : (
                   <span className="sr-only">Não usa</span>

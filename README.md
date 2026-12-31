@@ -16,6 +16,7 @@ npm run build
 
 ## Versões visuais
 A rota `/` é a versão atual. As três novas ficam em rotas próprias, para comparar lado a lado:
+- `/montagem`: versão combinada, com a armadura metade pintada e metade desenho técnico, e o caminho dos dados de cada projeto.
 - `/armadura`: vermelho e dourado, peitoral ilustrado.
 - `/prancheta`: desenho técnico, com o fluxo de dados de cada projeto.
 - `/torre`: cidade ao entardecer, um andar por projeto.

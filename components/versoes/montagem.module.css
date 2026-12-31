@@ -1,0 +1,75 @@
+/* Abertura: o vermelho termina no eixo da armadura e o resto é folha de desenho. */
+.heroi { position: relative; overflow: hidden; background: linear-gradient(118deg, #c21a24 0 30%, transparent 30.1%), #a8121b; }
+.montagem { position: relative; min-width: 0; }
+.quadro { position: relative; }
+.quadro::before { content: ""; position: absolute; z-index: 0; left: calc(50% - 0.2%); top: 0; bottom: 0; width: 100vw; }
+.quadro::before {
+  background: linear-gradient(#f5b82e14 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, #f5b82e14 1px, transparent 1px) 0 0 / 28px 28px, #240306;
+}
+.quadro svg { position: relative; }
+@media (min-width: 768px) { .quadro::before { top: -100vh; bottom: -100vh; } }
+
+/* Lado do desenho: as mesmas placas, só em linha. A escolhida aparece pintada por cima. */
+.linhas path { fill: #240306; stroke: #f5b82e; stroke-width: 2.5; }
+.pintura > g { opacity: 0; transition: opacity 0.3s; }
+.montagem:has([value="b"]:checked) .pintura > [data-p="b"],
+.montagem:has([value="c"]:checked) .pintura > [data-p="c"],
+.montagem:has([value="d"]:checked) .pintura > [data-p="d"],
+.montagem:has([value="e"]:checked) .pintura > [data-p="e"] { opacity: 1; }
+.luz { opacity: 0.35; transition: opacity 0.3s; }
+.montagem:has([value="a"]:checked) .luz { opacity: 1; }
+.acabamento { animation: aparece 0.3s 0.95s backwards; }
+.reator { animation: acende 0.7s 1s backwards; }
+@keyframes aparece { from { opacity: 0; } }
+@keyframes acende { 0% { opacity: 0; } 25% { opacity: 0.8; } 40% { opacity: 0.15; } 60% { opacity: 1; } 75% { opacity: 0.5; } }
+
+.radio { position: fixed; top: 50%; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.etiqueta { position: absolute; display: grid; place-items: center; min-height: 44px; transform: translate(-50%, -50%); cursor: pointer; }
+.etiqueta span { padding: 3px 10px; border: 2px solid #f5b82e; background: #240306; color: #ffe9c2; font-size: 16px; font-weight: 700; line-height: 1.35; transition: background-color 0.2s, color 0.2s; }
+.etiqueta:hover span { background: #6d0a10; }
+.etiqueta:has(:checked) span { background: #f5b82e; color: #3a0508; }
+.etiqueta:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 1px; }
+@media (max-width: 389px) { .etiqueta span { font-size: 14px; padding: 2px 6px; } }
+@media (min-width: 768px) { .etiqueta span { font-size: 18px; padding: 4px 14px; } }
+.notas { position: relative; display: grid; padding: 14px 20px; background: #f5b82e; color: #3a0508; font-size: 17px; line-height: 1.45; }
+.notas p { grid-area: 2 / 1; visibility: hidden; }
+.notas .dica { grid-area: 1 / 1; visibility: visible; font-size: 15px; }
+/* No computador a faixa segue até a borda direita da janela. */
+@media (min-width: 768px) { .notas { margin-right: -50vw; padding: 14px calc(50vw + 40px) 16px 24px; min-height: 104px; align-content: start; } }
+.montagem:has([value="a"]:checked) .notas [data-p="a"],
+.montagem:has([value="b"]:checked) .notas [data-p="b"],
+.montagem:has([value="c"]:checked) .notas [data-p="c"],
+.montagem:has([value="d"]:checked) .notas [data-p="d"],
+.montagem:has([value="e"]:checked) .notas [data-p="e"] { visibility: visible; }
+
+/* Caminho dos dados: vertical no celular, horizontal no computador. */
+.circuito { display: flex; flex-direction: column; }
+.passo { display: flex; gap: 8px; min-width: 0; }
+.caixa, .centro { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; flex: 1; padding: 11px 10px; }
+.caixa { background: var(--f-caixa); border: 2px solid var(--f-linha); }
+.centro { background: var(--f-centro); color: var(--f-centro-texto); padding: 18px 16px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px)); }
+.centro strong { font-size: 24px; line-height: 1.1; }
+.centro span { font-size: 16px; line-height: 1.35; }
+.caixa strong { font-size: 17px; line-height: 1.15; overflow-wrap: anywhere; }
+.caixa span { font-size: 15px; line-height: 1.3; }
+.cabos { flex: none; width: 100%; height: 48px; fill: none; stroke: var(--f-linha); stroke-width: 2.5; }
+.cabos path { vector-effect: non-scaling-stroke; }
+.pulso { stroke: var(--f-pulso); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1 199; animation: corre 2.2s linear infinite; }
+@keyframes corre { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -110; } }
+.deitado { display: none; }
+@media (min-width: 768px) {
+  .circuito { flex-direction: row; }
+  .passo { flex-direction: column; flex: 1; }
+  .caixa { padding: 14px 18px; }
+  .centro { flex: 1; padding: 20px 26px; }
+  .deitado { display: block; width: 84px; height: auto; align-self: stretch; }
+  .emPe { display: none; }
+  .estreito .deitado { width: 34px; }
+  .estreito .caixa { padding: 12px; }
+  .estreito .centro { padding: 16px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .pulso { display: none; } }
+
+.escuro { --f-caixa: #3a0508; --f-linha: #f5b82e; --f-centro: #c4161f; --f-centro-texto: #fff; --f-pulso: #8fe9ff; }
+.vermelho { --f-caixa: #6d0a10; --f-linha: #ffd98a; --f-centro: #f5b82e; --f-centro-texto: #3a0508; --f-pulso: #c9f6ff; }
+.ouro { --f-caixa: #f5b82e; --f-linha: #3a0508; --f-centro: #a8121b; --f-centro-texto: #fff; --f-pulso: #ee3a3c; }
