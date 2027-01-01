@@ -10,6 +10,7 @@ export const perfil = {
   nome: "Victor Ramos",
   papel: "Desenvolvedor backend",
   intro: "Construo APIs com Python e Node.js. Estudo Ciência da Computação na UFFS e procuro estágio ou vaga de backend júnior.",
+  curto: "Construo APIs com Python e Node.js. Procuro estágio ou vaga júnior.",
 };
 
 /** Um caso do console: o que entra e o que o código responde. */

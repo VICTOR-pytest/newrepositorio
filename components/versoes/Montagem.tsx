@@ -12,72 +12,79 @@ const PLACAS = [
   { p: "e", nome: "Entrega", nota: "Docker no Apollo AI e no Inspection AI, todo o código no GitHub.", x: 742, y: 470 },
 ];
 
-/** Metade pintada, metade desenho técnico. Escolher uma placa pinta a peça no lado do desenho. */
+/** Só o desenho: metade pintada, metade em linha. O id separa os gradientes quando há dois na página. */
+export function Figura({ id, className }: { id: string; className: string }) {
+  return (
+    <svg viewBox="-22 84 844 674" className={className} preserveAspectRatio="xMidYMid slice" role="img" aria-label="Armadura vermelha e dourada: metade pintada, metade em desenho técnico, com um reator aceso no centro">
+      <defs>
+        <radialGradient id={`${id}-luz`} gradientUnits="userSpaceOnUse" cx="400" cy="390" r="260">
+          <stop offset="0" stopColor="#c9f6ff" stopOpacity=".6" />
+          <stop offset=".5" stopColor="#8fe9ff" stopOpacity=".14" />
+          <stop offset="1" stopColor="#8fe9ff" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={`${id}-sombra`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset=".35" stopColor="#25020a" stopOpacity="0" />
+          <stop offset="1" stopColor="#25020a" stopOpacity=".6" />
+        </linearGradient>
+        <linearGradient id={`${id}-brilho`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffd2a8" stopOpacity=".32" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+
+      <Metade />
+      <g className={s.acabamento}>
+        <path d="M322 150 C250 160 180 178 132 226 L170 306 L250 281 C230 230 262 180 322 150Z" fill={`url(#${id}-brilho)`} />
+        <path d="M120 196 C40 206 -14 268 -20 356 L-8 430 L20 427 C20 330 50 250 120 196Z" fill={`url(#${id}-brilho)`} />
+        <path d="M172 308 C150 380 170 470 226 540 L250 546 C205 470 196 380 214 294Z" fill={`url(#${id}-brilho)`} />
+        <path d="M188 350 L222 340 M206 470 L262 476 L284 520 M268 700 L318 716" fill="none" stroke="#3a0508" strokeWidth="3" />
+        {[[190, 262], [300, 226], [24, 462], [92, 456], [262, 596], [196, 330]].map(([x, y]) => (
+          <g key={`${x}-${y}`}>
+            <circle cx={x} cy={y} r="6" fill="#5a3606" />
+            <circle cx={x - 1.5} cy={y - 1.5} r="3" fill="#ffe9b0" />
+          </g>
+        ))}
+        <path d="M400 236 L318 196 L132 226 L120 196 C40 206 -14 268 -20 356 L-6 446 L10 760 H120 L110 560 L98 436 L96 420 L165 350 C168 420 190 500 226 540 L250 644 L262 760 H400Z" fill={`url(#${id}-sombra)`} />
+      </g>
+
+      <g fill="none" stroke="#f5b82e" strokeOpacity=".45" strokeWidth="1.5">
+        <circle cx="400" cy="390" r="150" strokeDasharray="4 8" />
+        <circle cx="400" cy="390" r="262" strokeDasharray="4 8" />
+        <path d="M400 390 H822 M400 390 L640 150 M632 84 V758" strokeDasharray="22 6 4 6" />
+      </g>
+      <g transform="translate(800 0) scale(-1 1)">
+        <g className={s.linhas}>
+          <Metade />
+        </g>
+        <g className={s.pintura}>
+          <Metade />
+        </g>
+      </g>
+      <path d="M400 84 V758" stroke="#f5b82e" strokeWidth="2.5" strokeDasharray="22 6 4 6" />
+
+      <circle className={s.luz} cx="400" cy="390" r="260" fill={`url(#${id}-luz)`} />
+      <circle cx="400" cy="390" r="92" fill="#3a0508" />
+      <circle cx="400" cy="390" r="82" fill="#d9a02b" />
+      <path d="M318 390 A82 82 0 0 1 400 308 V318 A72 72 0 0 0 328 390Z" fill="#ffdc7a" />
+      {Array.from({ length: 12 }, (_, i) => (
+        <rect key={i} x="394" y="316" width="12" height="22" rx="2" fill="#7a4e0c" transform={`rotate(${i * 30} 400 390)`} />
+      ))}
+      <circle cx="400" cy="390" r="52" fill="#0f3b4d" />
+      <g className={s.reator}>
+        <circle cx="400" cy="390" r="44" fill="#7fe3f7" />
+        <circle cx="400" cy="390" r="30" fill="#fff" />
+      </g>
+    </svg>
+  );
+}
+
+/** O desenho com etiquetas. Escolher uma placa pinta a peça no lado do desenho. */
 export function Montagem() {
   return (
     <fieldset className={s.montagem}>
       <legend className="sr-only">Escolha uma parte da armadura para ver a camada do backend</legend>
       <div className={s.quadro}>
-        <svg viewBox="-22 84 844 674" className="block w-full" role="img" aria-label="Armadura vermelha e dourada: metade pintada, metade em desenho técnico, com um reator aceso no centro">
-          <defs>
-            <radialGradient id="mon-luz" gradientUnits="userSpaceOnUse" cx="400" cy="390" r="260">
-              <stop offset="0" stopColor="#c9f6ff" stopOpacity=".6" />
-              <stop offset=".5" stopColor="#8fe9ff" stopOpacity=".14" />
-              <stop offset="1" stopColor="#8fe9ff" stopOpacity="0" />
-            </radialGradient>
-            <linearGradient id="mon-sombra" x1="0" y1="0" x2="0" y2="1">
-              <stop offset=".35" stopColor="#25020a" stopOpacity="0" />
-              <stop offset="1" stopColor="#25020a" stopOpacity=".6" />
-            </linearGradient>
-            <linearGradient id="mon-brilho" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#ffd2a8" stopOpacity=".32" />
-              <stop offset="1" stopColor="#fff" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-
-          <Metade />
-          <g className={s.acabamento}>
-            <path d="M322 150 C250 160 180 178 132 226 L170 306 L250 281 C230 230 262 180 322 150Z" fill="url(#mon-brilho)" />
-            <path d="M120 196 C40 206 -14 268 -20 356 L-8 430 L20 427 C20 330 50 250 120 196Z" fill="url(#mon-brilho)" />
-            <path d="M172 308 C150 380 170 470 226 540 L250 546 C205 470 196 380 214 294Z" fill="url(#mon-brilho)" />
-            <path d="M188 350 L222 340 M206 470 L262 476 L284 520 M268 700 L318 716" fill="none" stroke="#3a0508" strokeWidth="3" />
-            {[[190, 262], [300, 226], [24, 462], [92, 456], [262, 596], [196, 330]].map(([x, y]) => (
-              <g key={`${x}-${y}`}>
-                <circle cx={x} cy={y} r="6" fill="#5a3606" />
-                <circle cx={x - 1.5} cy={y - 1.5} r="3" fill="#ffe9b0" />
-              </g>
-            ))}
-            <path d="M400 236 L318 196 L132 226 L120 196 C40 206 -14 268 -20 356 L-6 446 L10 760 H120 L110 560 L98 436 L96 420 L165 350 C168 420 190 500 226 540 L250 644 L262 760 H400Z" fill="url(#mon-sombra)" />
-          </g>
-
-          <g fill="none" stroke="#f5b82e" strokeOpacity=".45" strokeWidth="1.5">
-            <circle cx="400" cy="390" r="150" strokeDasharray="4 8" />
-            <circle cx="400" cy="390" r="262" strokeDasharray="4 8" />
-            <path d="M400 390 H822 M400 390 L640 150 M632 84 V758" strokeDasharray="22 6 4 6" />
-          </g>
-          <g transform="translate(800 0) scale(-1 1)">
-            <g className={s.linhas}>
-              <Metade />
-            </g>
-            <g className={s.pintura}>
-              <Metade />
-            </g>
-          </g>
-          <path d="M400 84 V758" stroke="#f5b82e" strokeWidth="2.5" strokeDasharray="22 6 4 6" />
-
-          <circle className={s.luz} cx="400" cy="390" r="260" fill="url(#mon-luz)" />
-          <circle cx="400" cy="390" r="92" fill="#3a0508" />
-          <circle cx="400" cy="390" r="82" fill="#d9a02b" />
-          <path d="M318 390 A82 82 0 0 1 400 308 V318 A72 72 0 0 0 328 390Z" fill="#ffdc7a" />
-          {Array.from({ length: 12 }, (_, i) => (
-            <rect key={i} x="394" y="316" width="12" height="22" rx="2" fill="#7a4e0c" transform={`rotate(${i * 30} 400 390)`} />
-          ))}
-          <circle cx="400" cy="390" r="52" fill="#0f3b4d" />
-          <g className={s.reator}>
-            <circle cx="400" cy="390" r="44" fill="#7fe3f7" />
-            <circle cx="400" cy="390" r="30" fill="#fff" />
-          </g>
-        </svg>
+        <Figura id="mon" className="block w-full" />
         {PLACAS.map((c) => (
           <label key={c.p} data-p={c.p} className={s.etiqueta} style={{ left: `${c.x / 8.44}%`, top: `${c.y / 6.74}%` }}>
             <input type="radio" name="placa" value={c.p} defaultChecked={c.p === "a"} className={s.radio} />

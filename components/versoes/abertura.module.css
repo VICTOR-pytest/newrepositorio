@@ -1,0 +1,25 @@
+/* Primeira tela: cabe inteira na janela. Nome em cima, armadura no meio, faixa de contato embaixo. */
+.tela { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: max(560px, calc(100svh - 60px));
+  background: linear-gradient(118deg, #c21a24 0 24%, transparent 24.1%), linear-gradient(90deg, #a8121b 50%, transparent 50%), linear-gradient(#f5b82e14 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, #f5b82e14 1px, transparent 1px) 0 0 / 28px 28px, #240306; }
+.nome { position: relative; z-index: 1; padding: 18px 20px 0; text-align: center; white-space: nowrap; font-size: min(18.8vw, 112px); line-height: 0.86; }
+.papel { position: relative; z-index: 1; margin: 10px auto 0; padding: 5px 16px 6px; width: fit-content; background: #f5b82e; color: #3a0508; font-size: clamp(25px, 7.6vw, 38px); line-height: 1.1; white-space: nowrap; }
+.palco { position: relative; flex: 1; min-height: 190px; margin-top: 4px; }
+.palco svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.palco [class*="luz"] { opacity: 1; }
+.faixa { position: relative; z-index: 1; background: #f5b82e; color: #3a0508; padding: 16px 20px 20px; }
+.faixa p { font-size: 18px; line-height: 1.4; }
+.botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.botoes a { display: inline-flex; flex: 1 1 130px; align-items: center; justify-content: center; min-height: 50px; padding: 0 18px; font-size: 17px; font-weight: 700; border: 2px solid #3a0508; white-space: nowrap; }
+.botoes a:hover { background: #ffd98a; }
+.botoes .contato { flex-basis: 100%; min-height: 54px; background: #a8121b; border-color: #a8121b; color: #fff; font-size: 20px; }
+.botoes .contato:hover { background: #6d0a10; }
+
+/* Computador: o nome abre dos dois lados da armadura. */
+@media (min-width: 1000px) {
+  .tela { min-height: clamp(600px, calc(100svh - 72px), 800px); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; align-content: center; padding: 0 max(40px, calc(50vw - 720px)); }
+  .nome { grid-column: 1 / -1; display: flex; justify-content: space-between; padding: clamp(56px, 13vh, 130px) 0 0; font-size: clamp(94px, 9.6vw, 146px); }
+  .papel { justify-self: start; align-self: start; margin: 26px 0 0; font-size: clamp(25px, 2.6vw, 38px); }
+  .palco { position: absolute; z-index: 0; inset: auto 0 0; margin: 0 auto; width: min(50vw, 760px); min-height: 0; aspect-ratio: 844 / 674; }
+  .faixa { justify-self: end; align-self: start; width: clamp(240px, 23.5vw, 330px); margin-top: 26px; padding: 20px 22px 24px; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); }
+  .botoes a { flex-basis: 100px; padding: 0 8px; }
+}

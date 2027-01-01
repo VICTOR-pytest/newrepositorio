@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Saira, Saira_Condensed } from "next/font/google";
-import "../../base.css";
+import "../base.css";
 import { perfil } from "@/lib/versoes";
 
 const display = Saira_Condensed({ subsets: ["latin"], weight: "800", variable: "--font-display" });
